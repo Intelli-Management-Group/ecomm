@@ -14,6 +14,13 @@ import MyAccount from './pages/MyAccount/MyAccount';
 import ForgotPassword from "./pages/ForgotPassword";
 import CreateNewPassword from "./pages/ForgotPassword/CreateNewPassword";
 
+// Console output includes auth tokens and customer data, so silence it in production.
+if (process.env.NODE_ENV === 'production') {
+  console.log = () => { };
+  console.error = () => { };
+  console.debug = () => { };
+}
+
 function App() {
   const AuthData = useSelector(state => state.AuthReducer.userData);
   const GuestData = useSelector(state => state.AuthReducer.guestUserData);

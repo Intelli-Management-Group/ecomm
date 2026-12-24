@@ -15,12 +15,13 @@ const persistConfig = {
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)
 
-const loggerMiddleware = createLogger();
+// redux-logger prints full state, including the user token, so keep it out of production.
+const middleware = process.env.NODE_ENV === 'development'
+    ? [createLogger(), thunk]
+    : [thunk];
+
 export const store = createStore(persistedReducer,
-    composeWithDevTools(applyMiddleware(
-        loggerMiddleware,
-        thunk
-    ))
+    composeWithDevTools(applyMiddleware(...middleware))
 )
 
 

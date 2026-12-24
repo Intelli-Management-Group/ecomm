@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import SpinnerLoading from '../../components/SpinnerComponents/SpinnerLoader';
-import FooterComponents from '../../components/FooterComponents/FooterComponents';
 import { useDispatch, useSelector } from 'react-redux';
 import Dashboard from '../../components/MyAccountComponents/DashboardComponents';
 import Order from '../../components/MyAccountComponents/OrderComponents';
-import Download from '../../components/MyAccountComponents/DownloadComponets';
+import Download from '../../components/MyAccountComponents/DownloadComponents';
 import Address from '../../components/MyAccountComponents/AddressComponents';
 import AccountDetails from '../../components/MyAccountComponents/AccountDetailsComponents';
 import Cookies from 'js-cookie';
@@ -124,7 +123,7 @@ const MyAccount = () => {
                     dispatch(setUserData({}))
                     dispatch(setGuestUser({}))
                     dispatch(setUserLogInOrNot(false))
-                    notifySuccess(`Logout Suceefully`);
+                    notifySuccess(`Logged out successfully.`);
                     navigate(`/login`)
                 }
             }).catch((error) => {
@@ -133,7 +132,7 @@ const MyAccount = () => {
         } else {
             dispatch(setUserData({}))
             dispatch(setGuestUser({}))
-            notifySuccess(`Guest User logOut Suceefully`);
+            notifySuccess(`Guest User logged out successfully.`);
             navigate(`/login`)
         }
     };
@@ -205,9 +204,6 @@ const MyAccount = () => {
                             {renderContent()}
                         </div>
                     </div>
-                </div>
-                <div className='pb-2'>
-                    <FooterComponents />
                 </div>
             </div>
         </React.Fragment>
